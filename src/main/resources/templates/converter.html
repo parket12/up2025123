@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Конвертер валют</title>
+	<link rel="stylesheet" th:href="@{/css/coke.css}">
+</head>
+<body class="coke-bg">
+	<header class="coke-header">
+		<h1>Конвертер валют</h1>
+		<a class="link" th:href="@{/}">На главную</a>
+	</header>
+	<main class="container">
+		<div class="card">
+			<form th:action="@{/converter}" method="post" class="form-grid">
+				<label>Сумма
+					<input type="number" step="any" name="amount" th:value="${amount}" required>
+				</label>
+				<label>Из валюты
+					<select name="from">
+						<option th:each="c : ${currencies}" th:value="${c}" th:text="${c}" th:selected="${c} == ${from}"></option>
+					</select>
+				</label>
+				<label>В валюту
+					<select name="to">
+						<option th:each="c : ${currencies}" th:value="${c}" th:text="${c}" th:selected="${c} == ${to}"></option>
+					</select>
+				</label>
+				<button class="btn" type="submit">Конвертировать</button>
+			</form>
+
+			<p class="error" th:if="${error}" th:text="${error}"></p>
+			<div th:if="${result} != null">
+				<p>Результат: <strong th:text="${result}"></strong></p>
+			</div>
+		</div>
+	</main>
+</body>
+</html> 

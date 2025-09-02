@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Главная</title>
+	<link rel="stylesheet" th:href="@{/css/coke.css}">
+</head>
+<body class="coke-bg">
+	<header class="coke-header">
+		<h1>Demo App</h1>
+	</header>
+	<main class="container">
+		<div class="card">
+			<h2>Главная</h2>
+			<p>Выберите действие:</p>
+			<div class="actions">
+				<a class="btn" th:href="@{/calculator}">Калькулятор</a>
+				<a class="btn" th:href="@{/converter}">Конвертер валют</a>
+			</div>
+		</div>
+	</main>
+	<footer class="coke-footer">
+		<span>© Demo</span>
+	</footer>
+</body>
+</html> 

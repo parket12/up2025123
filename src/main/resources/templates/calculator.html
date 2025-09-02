@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Калькулятор</title>
+	<link rel="stylesheet" th:href="@{/css/coke.css}">
+</head>
+<body class="coke-bg">
+	<header class="coke-header">
+		<h1>Калькулятор</h1>
+		<a class="link" th:href="@{/}">На главную</a>
+	</header>
+	<main class="container">
+		<div class="card">
+			<form th:action="@{/calculator}" method="post" class="form-grid">
+				<label>Первое число
+					<input type="number" step="any" name="a" required>
+				</label>
+				<label>Операция
+					<select name="op" required>
+						<option value="+">+</option>
+						<option value="-">-</option>
+						<option value="*">*</option>
+						<option value="/">/</option>
+					</select>
+				</label>
+				<label>Второе число
+					<input type="number" step="any" name="b" required>
+				</label>
+				<button class="btn" type="submit">Посчитать</button>
+			</form>
+		</div>
+	</main>
+</body>
+</html> 
